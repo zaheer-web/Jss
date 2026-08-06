@@ -1,0 +1,163 @@
+import { useEffect, useState } from "react";
+import { Phone, Mail, MapPin, Clock, MessageCircle } from "lucide-react";
+import PageHero from "../components/sections/PageHero.jsx";
+import SectionTitle from "../components/ui/SectionTitle.jsx";
+import { COMPANY } from "../utils/constants.js";
+export default function Contact() {
+  const [sent, setSent] = useState(false);
+  useEffect(() => { document.title = "Contact — JSS"; }, []);
+  return (
+    <>
+     <PageHero
+  title="Contact Us"
+  subtitle="Get in touch with Jiyalal Suraksha Solution Pvt. Ltd. for Hospital Registration, Fire NOC Consultancy, Medical Equipment, Security & Manpower and Healthcare Support Services."
+  image="/ha-9.png"
+  crumbs={[
+    { label: "Home", to: "/" },
+    { label: "Contact Us", to: "/contact" },
+  ]}
+/>
+     <section className="section-y bg-slate-50">
+  <div className="container-x">
+    <div className="mx-auto mb-12 max-w-2xl text-center">
+      <div className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-gold">
+        Get In Touch
+      </div>
+
+      <h2 className="text-3xl font-extrabold text-navy sm:text-4xl">
+       Let's Discuss Your Requirements
+      </h2>
+
+      <p className="mt-3 text-slate-600">
+       Whether you need healthcare consultancy, Fire NOC services, medical equipment, manpower solutions or institutional support, our experienced team is ready to assist you.
+      </p>
+    </div>
+
+    <div className="mx-auto grid max-w-4xl gap-6 sm:grid-cols-3">
+      {[
+        {
+          icon: Phone,
+          title: "Call Us",
+          body: COMPANY.phone,
+          sub: "Call us for immediate assistance",
+          href: `tel:${COMPANY.phone}`,
+        },
+        {
+          icon: Mail,
+          title: "Email Us",
+          body: COMPANY.email,
+          sub: "We'll respond as soon as possible",
+          href: `mailto:${COMPANY.email}`,
+        },
+        {
+          icon: MessageCircle,
+          title: "WhatsApp",
+          body: "Chat Now",
+          sub: "Quick support from our team",
+          href: `https://wa.me/${COMPANY.whatsapp}`,
+        },
+      ].map((c) => (
+        <a
+          key={c.title}
+          href={c.href}
+          target={c.href.startsWith("http") ? "_blank" : undefined}
+          rel="noreferrer"
+          className="card-elevated group relative block overflow-hidden p-8 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+        >
+          {/* Decorative Background */}
+          <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-gold/10 transition-transform duration-300 group-hover:scale-150" />
+
+          <div className="relative">
+            <div className="mx-auto mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-navy text-gold transition-colors duration-300 group-hover:bg-gold group-hover:text-navy">
+              <c.icon size={24} />
+            </div>
+
+            <div className="text-xs font-bold uppercase tracking-widest text-gold">
+              {c.title}
+            </div>
+
+            <div className="mt-2 text-base font-semibold text-navy">
+              {c.body}
+            </div>
+
+            <div className="mt-1 text-xs text-slate-500">
+              {c.sub}
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+
+
+       <section className="section-y bg-white">
+  <div className="container-x grid gap-8 lg:grid-cols-2">
+    {/* LEFT: Form */}
+    <div className="flex flex-col">
+      <SectionTitle
+eyebrow="Contact Form"
+title="Request a Consultation"
+center={false}
+/>
+      <form
+        onSubmit={(e) => { e.preventDefault(); setSent(true); e.currentTarget.reset(); }}
+        className="flex flex-1 flex-col space-y-4"
+      >
+        <div className="grid gap-4 sm:grid-cols-2">
+          <input required placeholder="Full Name" className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
+          <input required type="email" placeholder="Email" className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
+          <input required placeholder="Phone" className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
+          <input placeholder="Company" className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
+        </div>
+        <select className="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm focus:border-gold focus:outline-none">
+         <option>General Enquiry</option>
+<option>Hospital Registration Consultancy</option>
+<option>Fire NOC & Fire Safety</option>
+<option>Medical Equipment & Furniture</option>
+<option>Security & Manpower Services</option>
+<option>Uniform & Linen Services</option>
+<option>Rice & Pickle Trading</option>
+<option>Other Services</option>
+        </select>
+        <textarea rows={5} required placeholder="Message" className="w-full flex-1 rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
+        <button className="btn-primary">Send Message</button>
+        {sent && <p className="text-sm font-semibold text-green-600">Thank you for contacting us. Our team will get back to you as soon as possible.</p>}
+      </form>
+    </div>
+
+    {/* RIGHT: Office Info */}
+    <div className="flex flex-col">
+      <SectionTitle eyebrow="Our Office" title="Our Office" center={false} />
+
+      <div className="flex items-start gap-3 rounded-2xl bg-navy p-6 text-white">
+        <Clock className="mt-1 shrink-0 text-gold" />
+        <div>
+          <div className="font-bold">Working Hours</div>
+          <p className="mt-1 text-sm text-white/85">Monday – Saturday</p>
+        </div>
+      </div>
+
+      <div className="mt-4 flex items-start gap-3 rounded-2xl bg-navy p-6 text-white">
+        <MapPin className="mt-1 shrink-0 text-gold" />
+        <div>
+          <div className="font-bold">Registered Office</div>
+          <p className="mt-1 text-sm text-white/85">{COMPANY.address}</p>
+        </div>
+      </div>
+
+      <div className="mt-4 flex-1 overflow-hidden rounded-2xl shadow-lg">
+        <iframe
+          title="Office map"
+          src="https://www.google.com/maps?q=CBD+Belapur,+Navi+Mumbai&output=embed"
+          loading="lazy"
+          className="h-full min-h-[220px] w-full border-0"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+    </>
+  );
+}
