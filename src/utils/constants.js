@@ -4,7 +4,7 @@ export const COMPANY = {
 
   tagline: "Healthcare • Fire Safety • Manpower Solutions",
 
-  phone: "+91 9718802317, +91 8796540080",
+  phone: " +91 8796540080",
 
   whatsapp: "919718802317",
 
