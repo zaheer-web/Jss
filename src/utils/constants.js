@@ -28,6 +28,7 @@ export const NAV_LINKS = [
   { label: "Contact Us", to: "/contact" },
 ];
 export const SERVICES = [
+  
   {
     slug: "fire-safety",
     title: "Fire Safety Solutions",

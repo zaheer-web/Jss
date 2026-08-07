@@ -1,14 +1,14 @@
 import React from "react";
 
 import team1 from "../../../public/ta1.jpeg";
-import team2 from "../../../public/ta2.jpeg";
+
 import team3 from "../../../public/ta3.jpeg";
 import team4 from "../../../public/ta4.jpeg";
 
 
 const TeamGallery = () => {
   return (
-    <section className="section-y bg-slate-50">
+    <section className="section-y bg-slate-50  ">
       <div className="container-x">
 
         {/* Heading */}
@@ -30,7 +30,7 @@ const TeamGallery = () => {
 
         {/* Gallery */}
        {/* Gallery */}
-<div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4">
+<div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
 
   <div className="group overflow-hidden  shadow-lg">
     <img
@@ -39,12 +39,7 @@ const TeamGallery = () => {
      className="h-[260px] w-full object-cover object-top transition-transform duration-700 group-hover:scale-110 sm:h-[320px] lg:h-[380px]" />
   </div>
 
-  <div className="group overflow-hidden  shadow-lg">
-    <img
-      src={team2}
-      alt="Team"
-      className="h-[260px] w-full object-cover object-top transition-transform duration-700 group-hover:scale-110 sm:h-[320px] lg:h-[380px]" />
-  </div>
+
 
   <div className="group overflow-hidden  shadow-lg">
     <img
