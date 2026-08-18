@@ -3,9 +3,55 @@ import { Phone, Mail, MapPin, Clock, MessageCircle } from "lucide-react";
 import PageHero from "../components/sections/PageHero.jsx";
 import SectionTitle from "../components/ui/SectionTitle.jsx";
 import { COMPANY } from "../utils/constants.js";
+
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
 export default function Contact() {
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    company: "",
+    subject: "General Enquiry",
+    message: "",
+  });
+
   useEffect(() => { document.title = "Contact — JSS"; }, []);
+
+  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setSubmitting(true);
+    try {
+      const res = await fetch(`${API_URL}/api/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const result = await res.json();
+
+      if (!res.ok || !result.success) {
+        throw new Error(result.message || "Something went wrong. Please try again.");
+      }
+
+      setSent(true);
+      setForm({ name: "", email: "", phone: "", company: "", subject: "General Enquiry", message: "" });
+    } catch (err) {
+      setError(
+        err.message === "Failed to fetch"
+          ? "Could not reach the server. Please check your connection and try again."
+          : err.message
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <>
      <PageHero
@@ -101,17 +147,47 @@ eyebrow="Contact Form"
 title="Request a Consultation"
 center={false}
 />
-      <form
-        onSubmit={(e) => { e.preventDefault(); setSent(true); e.currentTarget.reset(); }}
-        className="flex flex-1 flex-col space-y-4"
-      >
+      <form onSubmit={handleSubmit} className="flex flex-1 flex-col space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
-          <input required placeholder="Full Name" className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-[#C7A05C] focus:outline-none" />
-          <input required type="email" placeholder="Email" className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-[#C7A05C] focus:outline-none" />
-          <input required placeholder="Phone" className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-[#C7A05C] focus:outline-none" />
-          <input placeholder="Company" className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-[#C7A05C] focus:outline-none" />
+          <input
+            required
+            name="name"
+            value={form.name}
+            onChange={handleChange}
+            placeholder="Full Name"
+            className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-[#C7A05C] focus:outline-none"
+          />
+          <input
+            required
+            type="email"
+            name="email"
+            value={form.email}
+            onChange={handleChange}
+            placeholder="Email"
+            className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-[#C7A05C] focus:outline-none"
+          />
+          <input
+            required
+            name="phone"
+            value={form.phone}
+            onChange={handleChange}
+            placeholder="Phone"
+            className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-[#C7A05C] focus:outline-none"
+          />
+          <input
+            name="company"
+            value={form.company}
+            onChange={handleChange}
+            placeholder="Company"
+            className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-[#C7A05C] focus:outline-none"
+          />
         </div>
-        <select className="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm focus:border-[#C7A05C] focus:outline-none">
+        <select
+          name="subject"
+          value={form.subject}
+          onChange={handleChange}
+          className="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm focus:border-[#C7A05C] focus:outline-none"
+        >
          <option>General Enquiry</option>
 <option>Hospital Registration Consultancy</option>
 <option>Fire NOC & Fire Safety</option>
@@ -121,10 +197,22 @@ center={false}
 <option>Rice & Pickle Trading</option>
 <option>Other Services</option>
         </select>
-        <textarea rows={5} required placeholder="Message" className="w-full flex-1 rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-[#C7A05C] focus:outline-none" />
-        <button className="btn-primary text-[#C7A05C] !bg-gradient-to-r !from-[#0d1524] !via-[#131f34] !to-[#182840] border border-[#C7A05C]/40 hover:!from-[#131f34] hover:!via-[#182840] hover:!to-[#0d1524]">
-          Send Message
+        <textarea
+          rows={5}
+          required
+          name="message"
+          value={form.message}
+          onChange={handleChange}
+          placeholder="Message"
+          className="w-full flex-1 rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-[#C7A05C] focus:outline-none"
+        />
+        <button
+          disabled={submitting}
+          className="btn-primary text-[#C7A05C] !bg-gradient-to-r !from-[#0d1524] !via-[#131f34] !to-[#182840] border border-[#C7A05C]/40 hover:!from-[#131f34] hover:!via-[#182840] hover:!to-[#0d1524] disabled:opacity-60"
+        >
+          {submitting ? "Sending..." : "Send Message"}
         </button>
+        {error && <p className="text-sm font-semibold text-red-600">{error}</p>}
         {sent && <p className="text-sm font-semibold text-green-600">Thank you for contacting us. Our team will get back to you as soon as possible.</p>}
       </form>
     </div>

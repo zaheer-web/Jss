@@ -9,6 +9,10 @@ const BUSINESS = ["Hospital / Clinic", "Hotel / Resort", "Corporate Office", "Fa
 const BUDGETS = ["Under ₹1 Lakh", "₹1 – 5 Lakh", "₹5 – 25 Lakh", "₹25 Lakh – 1 Crore", "Above ₹1 Crore"];
 const TIMELINES = ["Immediate (within 2 weeks)", "1–2 months", "3–6 months", "Just exploring"];
 
+// Backend API base URL. In dev this is your local server; in production
+// set VITE_API_URL in your hosting provider's environment variables.
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
 export default function RequestQuote() {
   const [searchParams] = useSearchParams();
   const location = useLocation();
@@ -38,6 +42,8 @@ export default function RequestQuote() {
     phone: "",
   });
   const [done, setDone] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     document.title = "Request a Quote — JSS";
@@ -60,6 +66,45 @@ export default function RequestQuote() {
       ...d,
       services: d.services.includes(slug) ? d.services.filter((s) => s !== slug) : [...d.services, slug],
     }));
+
+  // Called by the final "Submit" button. Sends the collected form data
+  // to the Express backend (POST /api/quotes).
+  const handleSubmit = async () => {
+    setError("");
+
+    // Basic client-side check before hitting the network
+    if (!data.name || !data.email || !data.phone) {
+      setError("Please fill in your name, email, and phone number.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await fetch(`${API_URL}/api/quotes`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      const result = await res.json();
+
+      if (!res.ok || !result.success) {
+        throw new Error(result.message || "Something went wrong. Please try again.");
+      }
+
+      setDone(true);
+    } catch (err) {
+      // err.message covers both network failures (backend not running)
+      // and validation errors returned by the server
+      setError(
+        err.message === "Failed to fetch"
+          ? "Could not reach the server. Please check your connection and try again."
+          : err.message
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
     <>
@@ -191,10 +236,15 @@ export default function RequestQuote() {
                     <input required type="email" placeholder="Email" value={data.email} onChange={(e) => setData({ ...data, email: e.target.value })} className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-[#C7A05C] focus:outline-none" />
                     <input required placeholder="Phone" value={data.phone} onChange={(e) => setData({ ...data, phone: e.target.value })} className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-[#C7A05C] focus:outline-none sm:col-span-2" />
                   </div>
+                  {error && (
+                    <p className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-600">
+                      {error}
+                    </p>
+                  )}
                 </>
               )}
               <div className="mt-8 flex items-center justify-between">
-                <button onClick={prev} disabled={step === 0} className="flex items-center gap-1 rounded-lg px-4 py-2 text-sm font-semibold text-navy disabled:opacity-40">
+                <button onClick={prev} disabled={step === 0 || submitting} className="flex items-center gap-1 rounded-lg px-4 py-2 text-sm font-semibold text-navy disabled:opacity-40">
                   <ArrowLeft size={14} /> Back
                 </button>
                 {step < STEPS.length - 1 ? (
@@ -206,10 +256,11 @@ export default function RequestQuote() {
                   </button>
                 ) : (
                   <button
-                    onClick={() => setDone(true)}
-                    className="btn-primary text-[#C7A05C] !bg-gradient-to-r !from-[#0d1524] !via-[#131f34] !to-[#182840] border border-[#C7A05C]/40 hover:!from-[#131f34] hover:!via-[#182840] hover:!to-[#0d1524]"
+                    onClick={handleSubmit}
+                    disabled={submitting}
+                    className="btn-primary text-[#C7A05C] !bg-gradient-to-r !from-[#0d1524] !via-[#131f34] !to-[#182840] border border-[#C7A05C]/40 hover:!from-[#131f34] hover:!via-[#182840] hover:!to-[#0d1524] disabled:opacity-60"
                   >
-                    Submit <ArrowRight size={16} />
+                    {submitting ? "Submitting..." : "Submit"} <ArrowRight size={16} />
                   </button>
                 )}
               </div>

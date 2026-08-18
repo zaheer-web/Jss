@@ -16,6 +16,7 @@ import SecurityManpower from "./pages/services/SecurityManpower.jsx";
 import RicePickle from "./pages/services/RicePickle.jsx";
 import MedicalEquipment from "./pages/services/MedicalEquipment.jsx";
 import UniformLinen from "./pages/services/UniformLinen.jsx";
+import Dashboard from "./pages/Dashboard.jsx";
 
 export default function App() {
   const [loading, setLoading] = useState(true);
@@ -26,6 +27,10 @@ export default function App() {
   if (loading) return <Loader />;
   return (
     <Routes>
+      {/* Admin dashboard — standalone, no navbar/footer. Both Quote
+          Requests and Contact Enquiries are tabs inside Dashboard.jsx. */}
+      <Route path="/admin" element={<Dashboard />} />
+
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
@@ -41,7 +46,6 @@ export default function App() {
         <Route path="/contact" element={<Contact />} />
         <Route path="/quote" element={<RequestQuote />} />
         <Route path="*" element={<NotFound />} />
-        
       </Route>
     </Routes>
   );
