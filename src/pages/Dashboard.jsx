@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { RefreshCw, Search, Inbox, Phone, Mail, Building2, Calendar } from "lucide-react";
+import { RefreshCw, Search, Inbox, Phone, Mail, Building2, Calendar, Trash2, CheckCircle } from "lucide-react";
+import Swal from "sweetalert2";
 
 const API_URL = import.meta.env.VITE_API_URL || "https://jiyalal-backend.onrender.com";
 
@@ -13,8 +14,6 @@ export default function Dashboard() {
   const [keyInput, setKeyInput] = useState("");
   const [activeTab, setActiveTab] = useState("quotes");
 
-  // Separate data/loading/error per tab so switching tabs doesn't
-  // wipe out data you already fetched for the other one.
   const [quotes, setQuotes] = useState([]);
   const [contacts, setContacts] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -89,6 +88,96 @@ export default function Dashboard() {
     setActiveTab(key);
     setSearch("");
     setStatusFilter("all");
+  };
+
+  // --- DELETE with SweetAlert confirmation ---
+  const handleDelete = async (id) => {
+    const tab = TABS.find((t) => t.key === activeTab);
+
+    const result = await Swal.fire({
+      title: "Delete this entry?",
+      text: "This action cannot be undone!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#d33",
+      cancelButtonColor: "#334155",
+      confirmButtonText: "Yes, delete it",
+      cancelButtonText: "Cancel",
+    });
+
+    if (!result.isConfirmed) return;
+
+    try {
+      const res = await fetch(`${API_URL}${tab.endpoint}/${id}`, {
+        method: "DELETE",
+        headers: { "x-admin-key": adminKey },
+      });
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || "Delete failed.");
+      }
+
+      if (activeTab === "quotes") {
+        setQuotes((prev) => prev.filter((q) => q._id !== id));
+      } else {
+        setContacts((prev) => prev.filter((c) => c._id !== id));
+      }
+
+      Swal.fire({
+        title: "Deleted!",
+        text: "The entry has been deleted successfully.",
+        icon: "success",
+        timer: 1500,
+        showConfirmButton: false,
+      });
+    } catch (err) {
+      Swal.fire({
+        title: "Error",
+        text: err.message || "Something went wrong.",
+        icon: "error",
+      });
+    }
+  };
+
+  // --- MARK AS READ with SweetAlert success popup ---
+  const handleMarkRead = async (id) => {
+    const tab = TABS.find((t) => t.key === activeTab);
+
+    try {
+      const res = await fetch(`${API_URL}${tab.endpoint}/${id}/read`, {
+        method: "PATCH",
+        headers: { "x-admin-key": adminKey },
+      });
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || "Update failed.");
+      }
+
+      if (activeTab === "quotes") {
+        setQuotes((prev) =>
+          prev.map((q) => (q._id === id ? { ...q, status: "contacted" } : q))
+        );
+      } else {
+        setContacts((prev) =>
+          prev.map((c) => (c._id === id ? { ...c, status: "contacted" } : c))
+        );
+      }
+
+      Swal.fire({
+        title: "Marked as Read!",
+        icon: "success",
+        timer: 1200,
+        showConfirmButton: false,
+      });
+    } catch (err) {
+      Swal.fire({
+        title: "Error",
+        text: err.message || "Something went wrong.",
+        icon: "error",
+      });
+    }
   };
 
   // --- Login gate ---
@@ -225,9 +314,9 @@ export default function Dashboard() {
               </p>
             </div>
           ) : isQuotes ? (
-            <QuotesTable data={filtered} />
+            <QuotesTable data={filtered} onDelete={handleDelete} onMarkRead={handleMarkRead} />
           ) : (
-            <ContactsTable data={filtered} />
+            <ContactsTable data={filtered} onDelete={handleDelete} onMarkRead={handleMarkRead} />
           )}
         </div>
       </div>
@@ -235,7 +324,30 @@ export default function Dashboard() {
   );
 }
 
-function QuotesTable({ data }) {
+function ActionButtons({ id, status, onDelete, onMarkRead }) {
+  return (
+    <div className="flex items-center gap-2">
+      {status !== "contacted" && status !== "closed" && (
+        <button
+          onClick={() => onMarkRead(id)}
+          title="Mark as read"
+          className="rounded-lg border border-slate-200 p-2 text-emerald-600 hover:border-emerald-300 hover:bg-emerald-50"
+        >
+          <CheckCircle size={15} />
+        </button>
+      )}
+      <button
+        onClick={() => onDelete(id)}
+        title="Delete"
+        className="rounded-lg border border-slate-200 p-2 text-red-500 hover:border-red-300 hover:bg-red-50"
+      >
+        <Trash2 size={15} />
+      </button>
+    </div>
+  );
+}
+
+function QuotesTable({ data, onDelete, onMarkRead }) {
   return (
     <>
       <div className="hidden overflow-x-auto sm:block">
@@ -248,6 +360,7 @@ function QuotesTable({ data }) {
               <th className="px-5 py-3">Budget</th>
               <th className="px-5 py-3">Timeline</th>
               <th className="px-5 py-3">Submitted</th>
+              <th className="px-5 py-3">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
@@ -271,6 +384,9 @@ function QuotesTable({ data }) {
                     <Calendar size={11} />
                     {new Date(q.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                   </span>
+                </td>
+                <td className="px-5 py-4">
+                  <ActionButtons id={q._id} status={q.status} onDelete={onDelete} onMarkRead={onMarkRead} />
                 </td>
               </tr>
             ))}
@@ -302,6 +418,9 @@ function QuotesTable({ data }) {
               <span className="rounded-full bg-slate-100 px-2.5 py-1 font-medium text-slate-600">{q.budget}</span>
               <span className="rounded-full bg-slate-100 px-2.5 py-1 font-medium text-slate-600">{q.timeline}</span>
             </div>
+            <div className="mt-3">
+              <ActionButtons id={q._id} status={q.status} onDelete={onDelete} onMarkRead={onMarkRead} />
+            </div>
           </div>
         ))}
       </div>
@@ -309,7 +428,7 @@ function QuotesTable({ data }) {
   );
 }
 
-function ContactsTable({ data }) {
+function ContactsTable({ data, onDelete, onMarkRead }) {
   return (
     <>
       <div className="hidden overflow-x-auto sm:block">
@@ -321,6 +440,7 @@ function ContactsTable({ data }) {
               <th className="px-5 py-3">Subject</th>
               <th className="px-5 py-3">Message</th>
               <th className="px-5 py-3">Submitted</th>
+              <th className="px-5 py-3">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
@@ -341,6 +461,9 @@ function ContactsTable({ data }) {
                     <Calendar size={11} />
                     {new Date(c.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                   </span>
+                </td>
+                <td className="px-5 py-4">
+                  <ActionButtons id={c._id} status={c.status} onDelete={onDelete} onMarkRead={onMarkRead} />
                 </td>
               </tr>
             ))}
@@ -367,6 +490,9 @@ function ContactsTable({ data }) {
               {c.company && <p className="flex items-center gap-1"><Building2 size={11} /> {c.company}</p>}
             </div>
             <p className="mt-3 rounded-lg bg-slate-50 p-3 text-xs text-slate-600">{c.message}</p>
+            <div className="mt-3">
+              <ActionButtons id={c._id} status={c.status} onDelete={onDelete} onMarkRead={onMarkRead} />
+            </div>
           </div>
         ))}
       </div>

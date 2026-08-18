@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { RefreshCw, Search, Inbox, Phone, Mail, Building2, Calendar } from "lucide-react";
 
-const API_URL = import.meta.env.VITE_API_URL || "https://jiyalal-backend.onrender.com";
+const API_URL = import.meta.env.VITE_API_URL;
 
 export default function ContactEnquiries() {
   const [adminKey, setAdminKey] = useState(sessionStorage.getItem("jss_admin_key") || "");

@@ -4,7 +4,7 @@ import PageHero from "../components/sections/PageHero.jsx";
 import SectionTitle from "../components/ui/SectionTitle.jsx";
 import { COMPANY } from "../utils/constants.js";
 
-const API_URL = import.meta.env.VITE_API_URL || "https://jiyalal-backend.onrender.com";
+const API_URL = import.meta.env.VITE_API_URL;
 
 export default function Contact() {
   const [sent, setSent] = useState(false);
@@ -18,6 +18,8 @@ export default function Contact() {
     subject: "General Enquiry",
     message: "",
   });
+
+  console.log("api..........",API_URL)
 
   useEffect(() => { document.title = "Contact — JSS"; }, []);
 
