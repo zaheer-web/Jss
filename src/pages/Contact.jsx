@@ -4,7 +4,7 @@ import PageHero from "../components/sections/PageHero.jsx";
 import SectionTitle from "../components/ui/SectionTitle.jsx";
 import { COMPANY } from "../utils/constants.js";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL = import.meta.env.VITE_API_URL || "https://jiyalal-backend.onrender.com";
 
 export default function Contact() {
   const [sent, setSent] = useState(false);

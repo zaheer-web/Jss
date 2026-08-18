@@ -11,7 +11,7 @@ const TIMELINES = ["Immediate (within 2 weeks)", "1–2 months", "3–6 months",
 
 // Backend API base URL. In dev this is your local server; in production
 // set VITE_API_URL in your hosting provider's environment variables.
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL = import.meta.env.VITE_API_URL || "https://jiyalal-backend.onrender.com";
 
 export default function RequestQuote() {
   const [searchParams] = useSearchParams();

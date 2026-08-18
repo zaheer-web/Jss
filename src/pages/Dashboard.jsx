@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { RefreshCw, Search, Inbox, Phone, Mail, Building2, Calendar } from "lucide-react";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL = import.meta.env.VITE_API_URL || "https://jiyalal-backend.onrender.com";
 
 const TABS = [
   { key: "quotes", label: "Quote Requests", endpoint: "/api/quotes" },
