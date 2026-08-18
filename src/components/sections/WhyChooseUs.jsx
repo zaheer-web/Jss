@@ -57,11 +57,11 @@ export default function WhyChooseUs() {
               key={i}
               className="group rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
             >
-              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-gold">
+              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#192942] text-[#C7A05C]">
                 <it.icon size={22} />
               </div>
 
-              <h3 className="text-lg font-bold text-navy">
+              <h3 className="text-lg font-bold text-[#192942]">
                 {it.title}
               </h3>
 

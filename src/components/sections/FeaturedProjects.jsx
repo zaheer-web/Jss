@@ -46,10 +46,10 @@ export default function FeaturedProjects() {
                 className="h-72 w-full object-cover transition duration-500 group-hover:scale-110"
               />
 
-              <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#192942] via-[#192942]/30 to-transparent" />
 
               <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-                <div className="text-xs font-bold uppercase tracking-widest text-gold">
+                <div className="text-xs font-bold uppercase tracking-widest text-[#C7A05C]">
                   {p.stat}
                 </div>
 

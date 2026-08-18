@@ -17,14 +17,14 @@ export default function Contact() {
     { label: "Contact Us", to: "/contact" },
   ]}
 />
-     <section className="section-y bg-slate-50">
+    <section className="section-y bg-slate-50">
   <div className="container-x">
     <div className="mx-auto mb-12 max-w-2xl text-center">
-      <div className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-gold">
+      <div className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-[#C7A05C]">
         Get In Touch
       </div>
 
-      <h2 className="text-3xl font-extrabold text-navy sm:text-4xl">
+      <h2 className="text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
        Let's Discuss Your Requirements
       </h2>
 
@@ -65,14 +65,14 @@ export default function Contact() {
           className="card-elevated group relative block overflow-hidden p-8 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
         >
           {/* Decorative Background */}
-          <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-gold/10 transition-transform duration-300 group-hover:scale-150" />
+          <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-[#C7A05C]/10 transition-transform duration-300 group-hover:scale-150" />
 
           <div className="relative">
-            <div className="mx-auto mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-navy text-gold transition-colors duration-300 group-hover:bg-gold group-hover:text-navy">
+            <div className="mx-auto mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-r from-[#0d1524] via-[#131f34] to-[#182840] text-[#C7A05C] transition-colors duration-300 group-hover:bg-[#C7A05C] group-hover:text-navy group-hover:bg-none">
               <c.icon size={24} />
             </div>
 
-            <div className="text-xs font-bold uppercase tracking-widest text-gold">
+            <div className="text-xs font-bold uppercase tracking-widest text-[#C7A05C]">
               {c.title}
             </div>
 
@@ -92,7 +92,7 @@ export default function Contact() {
 
 
 
-       <section className="section-y bg-white">
+    <section className="section-y bg-white">
   <div className="container-x grid gap-8 lg:grid-cols-2">
     {/* LEFT: Form */}
     <div className="flex flex-col">
@@ -106,12 +106,12 @@ center={false}
         className="flex flex-1 flex-col space-y-4"
       >
         <div className="grid gap-4 sm:grid-cols-2">
-          <input required placeholder="Full Name" className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
-          <input required type="email" placeholder="Email" className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
-          <input required placeholder="Phone" className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
-          <input placeholder="Company" className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
+          <input required placeholder="Full Name" className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-[#C7A05C] focus:outline-none" />
+          <input required type="email" placeholder="Email" className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-[#C7A05C] focus:outline-none" />
+          <input required placeholder="Phone" className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-[#C7A05C] focus:outline-none" />
+          <input placeholder="Company" className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-[#C7A05C] focus:outline-none" />
         </div>
-        <select className="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm focus:border-gold focus:outline-none">
+        <select className="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm focus:border-[#C7A05C] focus:outline-none">
          <option>General Enquiry</option>
 <option>Hospital Registration Consultancy</option>
 <option>Fire NOC & Fire Safety</option>
@@ -121,8 +121,10 @@ center={false}
 <option>Rice & Pickle Trading</option>
 <option>Other Services</option>
         </select>
-        <textarea rows={5} required placeholder="Message" className="w-full flex-1 rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
-        <button className="btn-primary">Send Message</button>
+        <textarea rows={5} required placeholder="Message" className="w-full flex-1 rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-[#C7A05C] focus:outline-none" />
+        <button className="btn-primary text-[#C7A05C] !bg-gradient-to-r !from-[#0d1524] !via-[#131f34] !to-[#182840] border border-[#C7A05C]/40 hover:!from-[#131f34] hover:!via-[#182840] hover:!to-[#0d1524]">
+          Send Message
+        </button>
         {sent && <p className="text-sm font-semibold text-green-600">Thank you for contacting us. Our team will get back to you as soon as possible.</p>}
       </form>
     </div>
@@ -131,17 +133,19 @@ center={false}
     <div className="flex flex-col">
       <SectionTitle eyebrow="Our Office" title="Our Office" center={false} />
 
-      <div className="flex items-start gap-3 rounded-2xl bg-navy p-6 text-white">
-        <Clock className="mt-1 shrink-0 text-gold" />
-        <div>
+      <div className="relative flex items-start gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-[#0d1524] via-[#131f34] to-[#182840] p-6 text-white">
+        <div className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-[#C7A05C]/10 blur-2xl" />
+        <Clock className="relative mt-1 shrink-0 text-[#C7A05C]" />
+        <div className="relative">
           <div className="font-bold">Working Hours</div>
           <p className="mt-1 text-sm text-white/85">Monday – Saturday</p>
         </div>
       </div>
 
-      <div className="mt-4 flex items-start gap-3 rounded-2xl bg-navy p-6 text-white">
-        <MapPin className="mt-1 shrink-0 text-gold" />
-        <div>
+      <div className="relative mt-4 flex items-start gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-[#0d1524] via-[#131f34] to-[#182840] p-6 text-white">
+        <div className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-[#C7A05C]/10 blur-2xl" />
+        <MapPin className="relative mt-1 shrink-0 text-[#C7A05C]" />
+        <div className="relative">
           <div className="font-bold">Registered Office</div>
           <p className="mt-1 text-sm text-white/85">{COMPANY.address}</p>
         </div>

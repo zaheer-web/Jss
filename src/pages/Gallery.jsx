@@ -122,7 +122,7 @@ export default function Gallery() {
         ]}
       />
 
-      <section className="section-y">
+     <section className="section-y">
         <div className="container-x">
           <div className="mb-8 flex flex-wrap justify-center gap-2">
             {CATS.map((c) => (
@@ -131,8 +131,8 @@ export default function Gallery() {
                 onClick={() => setCat(c)}
                 className={`rounded-full px-5 py-2 text-sm font-semibold transition ${
                   cat === c
-                    ? "bg-navy text-gold shadow-md"
-                    : "bg-white text-navy hover:bg-gold hover:text-navy"
+                    ? "bg-gradient-to-r from-[#0d1524] via-[#131f34] to-[#182840] text-[#C7A05C] shadow-md"
+                    : "bg-white text-navy hover:bg-[#C7A05C] hover:text-navy"
                 }`}
               >
                 {c}
@@ -155,7 +155,7 @@ export default function Gallery() {
                     className="h-56 w-full object-cover transition duration-500 group-hover:scale-110"
                   />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-navy/80 to-transparent opacity-0 transition group-hover:opacity-100" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0d1524]/80 via-[#131f34]/30 to-transparent opacity-0 transition group-hover:opacity-100" />
 
                   
                 </div>

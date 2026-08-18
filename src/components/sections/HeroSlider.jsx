@@ -53,23 +53,23 @@ export default function HeroSlider() {
   const active = HERO_SERVICES[index];
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-r from-navy/95 via-navy/90 to-navy/90">
+    <section className="relative overflow-hidden bg-gradient-to-r from-[#0d1524] via-[#131f34] to-[#182840]">
       {/* faint corner accents to tie back into the navy/gold system */}
-      <div className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-navy/5 blur-2xl" />
-      <div className="pointer-events-none absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-gold/10 blur-2xl" />
+      <div className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-[#192942]/5 blur-2xl" />
+      <div className="pointer-events-none absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-[#C7A05C]/10 blur-2xl" />
 
       <div className="container-x relative grid grid-cols-1 items-center gap-10 py-14 sm:py-16 lg:grid-cols-2 lg:gap-8 lg:py-24">
         {/* ── LEFT: content + slider (appears first / on top on mobile) ───────── */}
         <div className="order-1 flex flex-col">
-          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-gold sm:text-xs">
-            <ShieldCheck size={14} className="text-gold" />
+          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#C7A05C]/40 bg-[#C7A05C]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-[#C7A05C] sm:text-xs">
+            <ShieldCheck size={14} className="text-[#C7A05C]" />
             A New-Age Facility Partner
           </div>
 
           <h1 className="mt-4 text-[2.1rem] font-extrabold leading-[1.08] tracking-tight text-white sm:mt-5 sm:text-5xl lg:text-[3.4rem]">
             Five services.
             <br />
-            One <span className="relative inline-block text-gold">
+            One <span className="relative inline-block text-[#C7A05C]">
               growing
               <svg
                 className="absolute -bottom-1 left-0 w-full"
@@ -94,18 +94,18 @@ export default function HeroSlider() {
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
           >
-            <div className="relative overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-xl shadow-navy/5"> */}
+            <div className="relative overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-xl shadow-[#243755]/5"> */}
               {/* giant faint index number — the numbering is functional: it's literally which of the 5 services is showing */}
               {/* <span
                 key={`num-${index}`}
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-2 -top-6 select-none text-[6.5rem] font-black leading-none text-navy/[0.05] animate-[fadeIn_0.4s_ease-out] sm:text-[8rem]"
+                className="pointer-events-none absolute -right-2 -top-6 select-none text-[6.5rem] font-black leading-none text-[#243755]/[0.05] animate-[fadeIn_0.4s_ease-out] sm:text-[8rem]"
               >
                 {String(index + 1).padStart(2, "0")}
               </span> */}
 
-              {/* <div className="relative flex items-center gap-4 border-b border-slate-100 bg-navy px-5 py-3 sm:px-6">
-                <span className="font-mono text-xs font-bold tracking-widest text-gold">
+              {/* <div className="relative flex items-center gap-4 border-b border-slate-100 bg-[#243755] px-5 py-3 sm:px-6">
+                <span className="font-mono text-xs font-bold tracking-widest text-[#C7A05C]">
                   {String(index + 1).padStart(2, "0")} / {String(HERO_SERVICES.length).padStart(2, "0")}
                 </span>
                 <span className="h-1 w-1 rounded-full bg-white/30" />
@@ -115,7 +115,7 @@ export default function HeroSlider() {
               </div> */}
 
               {/* <div key={index} className="relative min-h-[132px] px-5 py-5 animate-[slideIn_0.35s_ease-out] sm:px-6 sm:py-6">
-                <h3 className="text-lg font-bold text-navy sm:text-xl">{active.title}</h3>
+                <h3 className="text-lg font-bold text-[#243755] sm:text-xl">{active.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{active.desc}</p>
               </div> */}
 
@@ -130,7 +130,7 @@ export default function HeroSlider() {
                       className="group relative h-1.5 w-6 overflow-hidden rounded-full bg-slate-200 sm:w-8"
                     >
                       <span
-                        className={`absolute inset-y-0 left-0 rounded-full bg-gold transition-all ${
+                        className={`absolute inset-y-0 left-0 rounded-full bg-[#C7A05C] transition-all ${
                           i === index ? "w-full" : "w-0 group-hover:w-1/3"
                         }`}
                       />
@@ -141,14 +141,14 @@ export default function HeroSlider() {
                   <button
                     aria-label="Previous service"
                     onClick={prev}
-                    className="flex h-7 w-7 items-center justify-center rounded-full text-navy transition hover:bg-navy hover:text-white"
+                    className="flex h-7 w-7 items-center justify-center rounded-full text-[#243755] transition hover:bg-[#243755] hover:text-white"
                   >
                     <ChevronLeft size={15} />
                   </button>
                   <button
                     aria-label="Next service"
                     onClick={next}
-                    className="flex h-7 w-7 items-center justify-center rounded-full text-navy transition hover:bg-navy hover:text-white"
+                    className="flex h-7 w-7 items-center justify-center rounded-full text-[#243755] transition hover:bg-[#243755] hover:text-white"
                   >
                     <ChevronRight size={15} />
                   </button>
@@ -158,12 +158,15 @@ export default function HeroSlider() {
           </div> */}
 
           <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center">
-            <Link to="/quote" className="btn-primary justify-center text-sm">
+            <Link
+              to="/quote"
+              className="btn-primary justify-center text-sm text-[#C7A05C] !bg-gradient-to-r !from-[#0d1524] !via-[#131f34] !to-[#182840] border border-[#C7A05C]/40 hover:!from-[#131f34] hover:!via-[#182840] hover:!to-[#0d1524]"
+            >
               Request A Quote <ArrowRight size={16} />
             </Link>
             <Link
               to="/services"
-              className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-white transition hover:text-gold"
+              className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-white transition hover:text-[#C7A05C]"
             >
               Explore all services <ArrowUpRight size={15} />
             </Link>
@@ -174,13 +177,9 @@ export default function HeroSlider() {
         <div className="order-2 flex items-center justify-center lg:order-2">
           <div className="relative flex h-64 w-64 items-center justify-center sm:h-80 sm:w-80 lg:h-126 lg:w-126">
             {/* ambient rings echoing the navbar's circular logo badge */}
-            <div className="absolute inset-0 rounded-full bg-navy" />
-            <div className="absolute inset-3 rounded-full border border-white/10 sm:inset-4" />
-            <div className="absolute -inset-3 rounded-full border border-dashed border-gold animate-[spinSlow_28s_linear_infinite] sm:-inset-4" />
-            <div className="absolute -right-2 -top-2 h-16 w-16 rounded-full bg-gold/20 blur-xl sm:h-20 sm:w-20" />
-            <div className="absolute -bottom-3 -left-3 h-20 w-20 rounded-full bg-gold/10 blur-2xl sm:h-24 sm:w-24" />
+           
 
-            <div className="relative flex h-[95%] w-[95%] items-center justify-center rounded-full border-4 border-gold bg-white p-6 shadow-2xl ">
+            <div className="relative flex h-[95%] w-[95%] items-center justify-center rounded-full   p-6  ">
               <Logo className="h-full w-full object-contain" />
             </div>
           </div>

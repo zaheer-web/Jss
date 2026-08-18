@@ -5,6 +5,7 @@ import SectionTitle from "../ui/SectionTitle.jsx";
 import Timeline from "../ui/Timeline.jsx";
 import FAQ from "./FAQ.jsx";
 import CTA from "./CTA.jsx";
+
 export default function ServiceDetail({ data, slug }) {
   return (
     <>
@@ -22,14 +23,14 @@ export default function ServiceDetail({ data, slug }) {
       <section className="section-y">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
           <div>
-            <div className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-gold">Overview</div>
-            <h2 className="text-3xl font-extrabold text-navy sm:text-4xl">{data.overview.title}</h2>
+            <div className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-[#C7A05C]">Overview</div>
+            <h2 className="text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">{data.overview.title}</h2>
             <p className="mt-4 text-slate-600">{data.overview.body}</p>
             <div className="mt-6 flex gap-3">
               <Link
                 to={`/quote?service=${encodeURIComponent(slug)}`}
                 state={{ service: slug }}
-                className="btn-primary"
+                className="btn-primary text-[#C7A05C] !bg-gradient-to-r !from-[#0d1524] !via-[#131f34] !to-[#182840] border border-[#C7A05C]/40 hover:!from-[#131f34] hover:!via-[#182840] hover:!to-[#0d1524]"
               >
                 Request Quote <ArrowRight size={16} />
               </Link>
@@ -38,7 +39,7 @@ export default function ServiceDetail({ data, slug }) {
           </div>
           <div className="relative">
             <img src={data.overview.image} alt="" className="w-full rounded-3xl object-cover shadow-2xl" />
-            <div className="absolute -bottom-6 -right-6 hidden rounded-2xl bg-gold p-6 shadow-xl sm:block">
+            <div className="absolute -bottom-6 -right-6 hidden rounded-2xl bg-[#C7A05C] p-6 shadow-xl sm:block">
               <div className="text-3xl font-extrabold text-navy">15+</div>
               <div className="text-xs font-semibold text-navy/80">Years Team Experience</div>
             </div>
@@ -52,7 +53,7 @@ export default function ServiceDetail({ data, slug }) {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {data.benefits.map((b, i) => (
               <div key={i} className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition ">
-                <CheckCircle2 className="mb-3 text-gold" />
+                <CheckCircle2 className="mb-3 text-[#C7A05C]" />
                 <h4 className="text-base font-bold text-navy">{b.title}</h4>
                 <p className="mt-1 text-sm text-slate-600">{b.desc}</p>
               </div>
@@ -67,7 +68,7 @@ export default function ServiceDetail({ data, slug }) {
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {data.features.map((f, i) => (
               <div key={i} className="flex items-center gap-3 rounded-lg bg-white p-3 shadow-sm">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gold/20 text-gold">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#C7A05C]/20 text-[#C7A05C]">
                   <CheckCircle2 size={16} />
                 </span>
                 <span className="text-sm font-medium text-navy">{f}</span>
@@ -77,8 +78,10 @@ export default function ServiceDetail({ data, slug }) {
         </div>
       </section>
       {/* Process */}
-      <section className="section-y bg-navy">
-        <div className="container-x">
+      <section className="relative overflow-hidden section-y bg-gradient-to-r from-[#0d1524] via-[#131f34] to-[#182840]">
+        <div className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-[#192942]/5 blur-2xl" />
+        <div className="pointer-events-none absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-[#C7A05C]/10 blur-2xl" />
+        <div className="container-x relative">
           <SectionTitle eyebrow="Working Process" title="A Predictable, Repeatable Playbook" light />
           <div className="rounded-3xl bg-white p-8 sm:p-10">
             <Timeline steps={data.process} />

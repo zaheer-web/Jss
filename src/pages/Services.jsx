@@ -40,7 +40,7 @@ export default function Services() {
         ]}
       />
 
-      <section className="section-y bg-slate-50">
+     <section className="section-y bg-slate-50">
         <div className="container-x">
           <SectionTitle
             eyebrow="Our Services"
@@ -68,7 +68,7 @@ export default function Services() {
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
 
-                    <div className="absolute left-6 top-6 flex items-center gap-2 rounded-full bg-navy/90 px-4 py-2 text-xs font-bold uppercase tracking-wider text-gold backdrop-blur">
+                    <div className="absolute left-6 top-6 flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0d1524] via-[#131f34] to-[#182840]/95 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#C7A05C] backdrop-blur">
                       <Icon size={14} />
                       Service {String(i + 1).padStart(2, "0")}
                     </div>
@@ -76,7 +76,7 @@ export default function Services() {
 
                   {/* Content */}
                   <div className="flex w-full flex-col justify-center p-8 md:p-10 lg:w-1/2 lg:p-12">
-                    <h3 className="text-3xl font-extrabold leading-tight text-navy">
+                    <h3 className="text-3xl font-extrabold leading-tight tracking-tight text-navy">
                       {s.title}
                     </h3>
 
@@ -87,7 +87,7 @@ export default function Services() {
                     <div className="mt-8">
                       <Link
                         to={s.to}
-                        className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 font-semibold text-navy transition-all duration-300 hover:bg-navy hover:text-white"
+                        className="inline-flex items-center gap-2 rounded-full bg-[#C7A05C] px-6 py-3 font-semibold text-navy transition-all duration-300 hover:bg-gradient-to-r hover:from-[#0d1524] hover:via-[#131f34] hover:to-[#182840] hover:text-[#C7A05C]"
                       >
                         Learn More
                         <ArrowRight size={18} />

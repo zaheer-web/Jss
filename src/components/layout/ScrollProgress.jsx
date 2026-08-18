@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+
 export default function ScrollProgress() {
   const [p, setP] = useState(0);
   useEffect(() => {
@@ -12,7 +13,10 @@ export default function ScrollProgress() {
   }, []);
   return (
     <div className="fixed left-0 top-0 z-[60] h-1 w-full bg-transparent">
-      <div style={{ width: `${p}%` }} className="h-full bg-gold transition-[width] duration-100" />
+      <div
+        style={{ width: `${p}%` }}
+        className="h-full bg-gradient-to-r from-[#182840] via-[#131f34] to-[#C7A05C] transition-[width] duration-100"
+      />
     </div>
   );
 }

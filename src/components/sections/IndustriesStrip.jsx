@@ -32,11 +32,11 @@ export default function IndustriesStrip() {
 
                 {/* Content */}
                 <div className="p-5 text-center">
-                  <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-navy text-white shadow-lg">
+                  <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#192942] text-white shadow-lg">
                     <Icon size={26} />
                   </div>
 
-                  <h3 className="text-lg font-bold text-navy">
+                  <h3 className="text-lg font-bold text-[#192942]">
                     {ind.name}
                   </h3>
 

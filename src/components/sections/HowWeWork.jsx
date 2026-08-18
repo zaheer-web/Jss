@@ -51,15 +51,15 @@ export default function HowWeWork() {
               key={i}
               className="relative rounded-2xl bg-white p-6 shadow-sm"
             >
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-gold text-navy">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#C7A05C] text-[#192942]">
                 <s.icon size={22} />
               </div>
 
-              <div className="text-xs font-bold text-gold">
+              <div className="text-xs font-bold text-[#C7A05C]">
                 STEP {String(i + 1).padStart(2, "0")}
               </div>
 
-              <h4 className="mt-1 text-base font-bold text-navy">
+              <h4 className="mt-1 text-base font-bold text-[#192942]">
                 {s.title}
               </h4>
 

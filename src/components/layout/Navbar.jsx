@@ -42,11 +42,10 @@ export default function Navbar() {
 
   return (
     <>
-      {/* ── Discount Popup Modal (hero-section sized) ───────────────────────────── */}
       {/* ── Discount Popup Modal (responsive, scrollable) ───────────────────────────── */}
 {showDiscount && (
   <div
-    className="fixed inset-0 z-[80] flex items-center justify-center bg-navy/70 p-3 backdrop-blur-sm animate-[fadeIn_0.25s_ease-out] sm:p-4"
+    className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0d1524]/70 p-3 backdrop-blur-sm animate-[fadeIn_0.25s_ease-out] sm:p-4"
     onClick={() => setShowDiscount(false)}
   >
     <div
@@ -57,25 +56,25 @@ export default function Navbar() {
       <button
         aria-label="Close"
         onClick={() => setShowDiscount(false)}
-        className="sticky right-4 top-4 z-10 ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/90 text-navy shadow-md transition hover:bg-gold hover:text-navy sm:h-9 sm:w-9"
+        className="sticky right-4 top-4 z-10 ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/90 text-navy shadow-md transition hover:bg-[#C7A05C] hover:text-navy sm:h-9 sm:w-9"
       >
         <X size={16} />
       </button>
 
       <div className="-mt-8 flex flex-col lg:-mt-0 lg:flex-row">
         {/* Left: Visual / Brand side */}
-        <div className="relative flex min-h-[160px] flex-col justify-center overflow-hidden bg-navy p-6 text-white sm:min-h-[220px] sm:p-8 lg:min-h-full lg:w-2/5 lg:p-10">
-          <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gold/20 sm:h-40 sm:w-40" />
-          <div className="absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-gold/10 sm:h-40 sm:w-40" />
+        <div className="relative flex min-h-[160px] flex-col justify-center overflow-hidden bg-gradient-to-r from-[#0d1524] via-[#131f34] to-[#182840] p-6 text-white sm:min-h-[220px] sm:p-8 lg:min-h-full lg:w-2/5 lg:p-10">
+          <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#C7A05C]/20 blur-2xl sm:h-40 sm:w-40" />
+          <div className="pointer-events-none absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-[#C7A05C]/10 blur-2xl sm:h-40 sm:w-40" />
           <div className="relative">
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gold text-navy sm:h-14 sm:w-14 sm:rounded-2xl">
+            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#C7A05C] text-navy sm:h-14 sm:w-14 sm:rounded-2xl">
               <Percent size={22} className="sm:hidden" />
               <Percent size={28} className="hidden sm:block" />
             </span>
             <h3 className="mt-4 text-2xl font-extrabold leading-tight sm:mt-5 sm:text-3xl lg:text-4xl">
               20% OFF
             </h3>
-            <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-gold sm:text-sm">
+            <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-[#C7A05C] sm:text-sm">
               On 2 or more services
             </p>
             <p className="mt-3 text-xs text-white/80 sm:mt-4 sm:text-sm">
@@ -88,7 +87,7 @@ export default function Navbar() {
 
         {/* Right: Content / CTA side */}
         <div className="flex flex-1 flex-col justify-center p-6 sm:p-8 lg:p-12">
-          <div className="mb-2 text-[10px] font-bold uppercase tracking-[0.25em] text-gold sm:text-xs sm:tracking-[0.3em]">
+          <div className="mb-2 text-[10px] font-bold uppercase tracking-[0.25em] text-[#C7A05C] sm:text-xs sm:tracking-[0.3em]">
             Limited Time Offer
           </div>
           <h4 className="text-xl font-extrabold text-navy sm:text-2xl lg:text-3xl">
@@ -108,7 +107,7 @@ export default function Navbar() {
               "Dedicated account manager for bundled contracts",
             ].map((point) => (
               <li key={point} className="flex items-start gap-2 text-xs text-slate-700 sm:text-sm">
-                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C7A05C]" />
                 {point}
               </li>
             ))}
@@ -118,7 +117,7 @@ export default function Navbar() {
             <Link
               to="/quote"
               onClick={() => setShowDiscount(false)}
-              className="btn-primary justify-center text-sm"
+              className="btn-primary justify-center text-sm text-[#C7A05C] !bg-gradient-to-r !from-[#0d1524] !via-[#131f34] !to-[#182840] border border-[#C7A05C]/40 hover:!from-[#131f34] hover:!via-[#182840] hover:!to-[#0d1524]"
             >
               Get a Discount <ArrowRight size={16} />
             </Link>
@@ -143,7 +142,7 @@ export default function Navbar() {
         <nav className="container-x relative flex items-center justify-between py-5">
           {/* Logo wrapper - overlaps below the navbar like a badge */}
           <Link to="/" className="relative z-10 flex items-center  ">
-            <div className="absolute -bottom-8 left-0 flex h-20 w-20  items-center justify-center rounded-full border-4 border-gold bg-white shadow-xl sm:-bottom-18 sm:h-30 sm:w-30 lg:-bottom-24 lg:h-38 lg:w-38">
+            <div className="absolute -bottom-6 left-0 flex h-20 w-20  items-center justify-center rounded-full  shadow-xl sm:-bottom-18 sm:h-30 sm:w-30 lg:-bottom-26 lg:h-38 lg:w-38">
               <Logo className="h-full w-full rounded-full object-contain p-1 " />
             </div>
             <div className="h-8 w-16 sm:w-20 lg:w-24" />
@@ -163,7 +162,7 @@ export default function Navbar() {
                     onClick={handleServiceClick}
                     className={({ isActive }) =>
                       `flex items-center gap-1 rounded-md px-4  py-2 text-sm font-semibold transition ${
-                        isActive ? "text-gold" : "text-navy hover:text-gold"
+                        isActive ? "text-[#C7A05C]" : "text-navy hover:text-[#C7A05C]"
                       }`
                     }
                   >
@@ -186,7 +185,7 @@ export default function Navbar() {
                               className="h-14 w-14 rounded-lg object-cover"
                             />
                             <div>
-                              <div className="text-sm font-bold text-navy group-hover:text-gold">
+                              <div className="text-sm font-bold text-navy group-hover:text-[#C7A05C]">
                                 {s.title}
                               </div>
                               <div className="text-xs text-slate-500">{s.short}</div>
@@ -195,13 +194,12 @@ export default function Navbar() {
                         ))}
 
                         {/* 6th slot: Discount Promo Card */}
-                       {/* 6th slot: Discount Promo Card */}
 <Link
   to="/quote"
   onClick={handleServiceClick}
-  className="group flex cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed border-gold bg-gold/10 p-3 text-left transition hover:bg-gold/20"
+  className="group flex cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed border-[#C7A05C] bg-[#C7A05C]/10 p-3 text-left transition hover:bg-[#C7A05C]/20"
 >
-  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-gold text-navy">
+  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-[#C7A05C] text-navy">
     <Percent size={22} />
   </span>
   <div>
@@ -215,7 +213,7 @@ export default function Navbar() {
                         <Link
   to="/services"
   onClick={() => setMegaOpen(false)}
-  className="col-span-2 mt-1 flex items-center justify-between rounded-xl bg-navy px-4 py-3 text-sm font-semibold text-white hover:bg-gold hover:text-navy"
+  className="col-span-2 mt-1 flex items-center justify-between rounded-xl bg-gradient-to-r from-[#0d1524] via-[#131f34] to-[#182840] px-4 py-3 text-sm font-semibold text-white hover:text-[#C7A05C]"
 >
   Explore services <ArrowRight size={16} />
 </Link>
@@ -230,7 +228,7 @@ export default function Navbar() {
                     end={link.to === "/"}
                     className={({ isActive }) =>
                       `rounded-md px-4 py-2 text-sm font-semibold transition ${
-                        isActive ? "text-gold" : "text-navy hover:text-gold"
+                        isActive ? "text-[#C7A05C]" : "text-navy hover:text-[#C7A05C]"
                       }`
                     }
                   >
@@ -240,7 +238,10 @@ export default function Navbar() {
               )
             )}
             <li>
-              <Link to="/quote" className="btn-primary ml-3 text-sm">
+              <Link
+                to="/quote"
+                className="btn-primary ml-3 text-sm text-[#C7A05C] !bg-gradient-to-r !from-[#0d1524] !via-[#131f34] !to-[#182840] border border-[#C7A05C]/40 hover:!from-[#131f34] hover:!via-[#182840] hover:!to-[#0d1524]"
+              >
                 Request A Quote <ArrowRight size={16} />
               </Link>
             </li>
@@ -266,7 +267,9 @@ export default function Navbar() {
                     onClick={l.hasMega ? handleServiceClick : undefined}
                     className={({ isActive }) =>
                       `block rounded-md px-3 py-2 text-sm font-semibold ${
-                        isActive ? "bg-navy text-gold" : "text-navy hover:bg-slate-100 " 
+                        isActive
+                          ? "bg-gradient-to-r from-[#0d1524] via-[#131f34] to-[#182840] text-[#C7A05C]"
+                          : "text-navy hover:bg-slate-100 "
                       }`
                     }
                   >
@@ -275,7 +278,10 @@ export default function Navbar() {
                 </li>
               ))}
               <li className="mt-2">
-                <Link to="/quote" className="btn-primary w-full justify-center text-sm">
+                <Link
+                  to="/quote"
+                  className="btn-primary w-full justify-center text-sm text-[#C7A05C] !bg-gradient-to-r !from-[#0d1524] !via-[#131f34] !to-[#182840] border border-[#C7A05C]/40 hover:!from-[#131f34] hover:!via-[#182840] hover:!to-[#0d1524]"
+                >
                   Request A Quote
                 </Link>
               </li>

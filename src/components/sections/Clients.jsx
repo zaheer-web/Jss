@@ -15,7 +15,7 @@ export default function Clients() {
           {CLIENTS.map((c) => (
             <div
               key={c}
-              className="flex h-24 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-4 text-center text-sm font-bold text-navy transition duration-300 hover:border-gold hover:bg-gold/5 hover:shadow-md"
+              className="flex h-24 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-4 text-center text-sm font-bold text-[#192942] transition duration-300 hover:border-[#C7A05C] hover:bg-[#C7A05C]/5 hover:shadow-md"
             >
               {c}
             </div>

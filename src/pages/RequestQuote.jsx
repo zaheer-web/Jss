@@ -76,7 +76,7 @@ export default function RequestQuote() {
             {STEPS.map((s, i) => (
               <div key={s} className="flex-1 text-center">
                 <div className={`mx-auto flex h-9 w-9 items-center justify-center rounded-full text-xs font-bold ${
-                  i <= step ? "bg-gold text-navy" : "bg-slate-200 text-slate-500"
+                  i <= step ? "bg-[#C7A05C] text-navy" : "bg-slate-200 text-slate-500"
                 }`}>{i + 1}</div>
                 <div className={`mt-1 hidden text-[10px] font-semibold uppercase sm:block ${
                   i <= step ? "text-navy" : "text-slate-400"
@@ -98,7 +98,7 @@ export default function RequestQuote() {
                   <div className="mt-6 grid gap-3 sm:grid-cols-2">
                     {BUSINESS.map((b) => (
                       <button key={b} onClick={() => setData({ ...data, business: b })} className={`rounded-xl border-2 p-4 text-left text-sm font-semibold transition ${
-                        data.business === b ? "border-gold bg-gold/10 text-navy" : "border-slate-200 text-navy hover:border-gold"
+                        data.business === b ? "border-[#C7A05C] bg-[#C7A05C]/10 text-navy" : "border-slate-200 text-navy hover:border-[#C7A05C]"
                       }`}>{b}</button>
                     ))}
                   </div>
@@ -122,11 +122,11 @@ export default function RequestQuote() {
                         onClick={() => (matchedService && !showAll ? null : toggleService(s.slug))}
                         disabled={matchedService && !showAll}
                         className={`flex items-center gap-3 rounded-xl border-2 p-4 text-left transition ${
-                          data.services.includes(s.slug) ? "border-gold bg-gold/10" : "border-slate-200 hover:border-gold"
+                          data.services.includes(s.slug) ? "border-[#C7A05C] bg-[#C7A05C]/10" : "border-slate-200 hover:border-[#C7A05C]"
                         } ${matchedService && !showAll ? "cursor-default" : ""}`}
                       >
                         <div className={`flex h-5 w-5 items-center justify-center rounded ${
-                          data.services.includes(s.slug) ? "bg-gold text-navy" : "border-2 border-slate-300"
+                          data.services.includes(s.slug) ? "bg-[#C7A05C] text-navy" : "border-2 border-slate-300"
                         }`}>
                           {data.services.includes(s.slug) && <CheckCircle2 size={14} />}
                         </div>
@@ -153,7 +153,7 @@ export default function RequestQuote() {
                   <div className="mt-6 grid gap-3 sm:grid-cols-2">
                     {BUDGETS.map((b) => (
                       <button key={b} onClick={() => setData({ ...data, budget: b })} className={`rounded-xl border-2 p-4 text-left text-sm font-semibold transition ${
-                        data.budget === b ? "border-gold bg-gold/10" : "border-slate-200 hover:border-gold"
+                        data.budget === b ? "border-[#C7A05C] bg-[#C7A05C]/10" : "border-slate-200 hover:border-[#C7A05C]"
                       }`}>{b}</button>
                     ))}
                   </div>
@@ -165,7 +165,7 @@ export default function RequestQuote() {
                   <div className="mt-6 grid gap-3 sm:grid-cols-2">
                     {TIMELINES.map((t) => (
                       <button key={t} onClick={() => setData({ ...data, timeline: t })} className={`rounded-xl border-2 p-4 text-left text-sm font-semibold transition ${
-                        data.timeline === t ? "border-gold bg-gold/10" : "border-slate-200 hover:border-gold"
+                        data.timeline === t ? "border-[#C7A05C] bg-[#C7A05C]/10" : "border-slate-200 hover:border-[#C7A05C]"
                       }`}>{t}</button>
                     ))}
                   </div>
@@ -179,7 +179,7 @@ export default function RequestQuote() {
                     value={data.req}
                     onChange={(e) => setData({ ...data, req: e.target.value })}
                     placeholder="Describe scope, headcount, sites, quantities, or any specific compliance needs…"
-                    className="mt-4 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-gold focus:outline-none"
+                    className="mt-4 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#C7A05C] focus:outline-none"
                   />
                 </>
               )}
@@ -187,9 +187,9 @@ export default function RequestQuote() {
                 <>
                   <h3 className="text-xl font-extrabold text-navy">Your contact details</h3>
                   <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                    <input required placeholder="Full Name" value={data.name} onChange={(e) => setData({ ...data, name: e.target.value })} className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
-                    <input required type="email" placeholder="Email" value={data.email} onChange={(e) => setData({ ...data, email: e.target.value })} className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
-                    <input required placeholder="Phone" value={data.phone} onChange={(e) => setData({ ...data, phone: e.target.value })} className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-gold focus:outline-none sm:col-span-2" />
+                    <input required placeholder="Full Name" value={data.name} onChange={(e) => setData({ ...data, name: e.target.value })} className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-[#C7A05C] focus:outline-none" />
+                    <input required type="email" placeholder="Email" value={data.email} onChange={(e) => setData({ ...data, email: e.target.value })} className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-[#C7A05C] focus:outline-none" />
+                    <input required placeholder="Phone" value={data.phone} onChange={(e) => setData({ ...data, phone: e.target.value })} className="rounded-lg border border-slate-200 px-4 py-3 text-sm focus:border-[#C7A05C] focus:outline-none sm:col-span-2" />
                   </div>
                 </>
               )}
@@ -198,9 +198,19 @@ export default function RequestQuote() {
                   <ArrowLeft size={14} /> Back
                 </button>
                 {step < STEPS.length - 1 ? (
-                  <button onClick={next} className="btn-primary">Next <ArrowRight size={16} /></button>
+                  <button
+                    onClick={next}
+                    className="btn-primary text-[#C7A05C] !bg-gradient-to-r !from-[#0d1524] !via-[#131f34] !to-[#182840] border border-[#C7A05C]/40 hover:!from-[#131f34] hover:!via-[#182840] hover:!to-[#0d1524]"
+                  >
+                    Next <ArrowRight size={16} />
+                  </button>
                 ) : (
-                  <button onClick={() => setDone(true)} className="btn-primary">Submit <ArrowRight size={16} /></button>
+                  <button
+                    onClick={() => setDone(true)}
+                    className="btn-primary text-[#C7A05C] !bg-gradient-to-r !from-[#0d1524] !via-[#131f34] !to-[#182840] border border-[#C7A05C]/40 hover:!from-[#131f34] hover:!via-[#182840] hover:!to-[#0d1524]"
+                  >
+                    Submit <ArrowRight size={16} />
+                  </button>
                 )}
               </div>
             </div>

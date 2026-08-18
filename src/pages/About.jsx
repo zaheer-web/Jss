@@ -35,11 +35,11 @@ export default function About() {
 <section className="section-y">
   <div className="container-x grid items-center gap-12 lg:grid-cols-2">
     <div>
-      <div className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-gold">
+      <div className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-[#C7A05C]">
         Our Story
       </div>
 
-      <h2 className="text-3xl font-extrabold text-navy sm:text-4xl">
+      <h2 className="text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
         A New Venture Driven by Experience & Commitment
       </h2>
 
@@ -68,15 +68,18 @@ export default function About() {
       </p>
     </div>
 
-    <img
-      src="/im1.png"
-      alt="Jiyalal Suraksha Solution Pvt. Ltd."
-      className="w-full rounded-3xl shadow-2xl"
-    />
+    <div className="relative">
+      <div className="pointer-events-none absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-r from-[#0d1524] via-[#131f34] to-[#182840] opacity-10 blur-2xl" />
+      <img
+        src="/im1.png"
+        alt="Jiyalal Suraksha Solution Pvt. Ltd."
+        className="w-full rounded-3xl shadow-2xl ring-1 ring-[#C7A05C]/20"
+      />
+    </div>
   </div>
 </section>
 
-      {/* Mission Vision */}
+     {/* Mission Vision */}
       <section className="section-y bg-white">
         <div className="container-x grid gap-6 lg:grid-cols-3">
           {[
@@ -100,7 +103,7 @@ export default function About() {
               key={m.title}
               className="rounded-2xl border border-slate-100 bg-white p-8 shadow-md transition hover:-translate-y-1 hover:shadow-xl"
             >
-              <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-navy text-gold">
+              <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-r from-[#0d1524] via-[#131f34] to-[#182840] text-[#C7A05C]">
                 <m.icon size={26} />
               </div>
 
@@ -151,7 +154,7 @@ export default function About() {
                 key={v.title}
                 className="rounded-2xl bg-white p-6 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
               >
-                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gold text-navy">
+                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#C7A05C] text-navy">
                   <v.icon size={24} />
                 </div>
 

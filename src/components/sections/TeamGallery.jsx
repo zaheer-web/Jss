@@ -13,11 +13,11 @@ const TeamGallery = () => {
 
         {/* Heading */}
         <div className="mx-auto mb-14 max-w-3xl text-center">
-          <div className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-gold">
+          <div className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-[#C7A05C]">
             Our Professional Team
           </div>
 
-          <h2 className="text-3xl font-extrabold text-navy sm:text-4xl">
+          <h2 className="text-3xl font-extrabold text-[#192942] sm:text-4xl">
             Meet The Experts Behind Our Success
           </h2>
 

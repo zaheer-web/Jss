@@ -43,16 +43,16 @@ export default function ServicesPreview() {
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
                   />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-navy/90 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#192942]/90 to-transparent" />
 
-                  <div className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-gold px-3 py-1 text-xs font-bold text-navy">
+                  <div className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-[#C7A05C] px-3 py-1 text-xs font-bold text-[#192942]">
                     <Icon size={14} />
                     {s.title.split(" ")[0]}
                   </div>
                 </div>
 
                 <div className="p-6">
-                  <h3 className="text-lg font-bold text-navy">
+                  <h3 className="text-lg font-bold text-[#192942]">
                     {s.title}
                   </h3>
 
@@ -62,7 +62,7 @@ export default function ServicesPreview() {
 
                   <Link
                     to={s.to}
-                    className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-gold hover:gap-2"
+                    className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#C7A05C] hover:gap-2"
                   >
                     Learn More <ArrowRight size={14} />
                   </Link>
@@ -72,11 +72,11 @@ export default function ServicesPreview() {
           })}
 
           {/* CTA CARD */}
-          <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl bg-navy p-6 text-white shadow-xl">
-            <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gold/10" />
+          <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl bg-[#192942] p-6 text-white shadow-xl">
+            <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-[#C7A05C]/10" />
 
             <div className="relative">
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-gold px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-navy">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#C7A05C] px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-[#192942]">
                 New Startup • Trusted Solutions
               </div>
 
@@ -97,7 +97,7 @@ export default function ServicesPreview() {
 
             <Link
               to="/quote"
-              className="relative mt-6 inline-flex w-fit items-center gap-2 rounded-lg bg-gold px-5 py-2.5 text-sm font-bold text-navy transition hover:bg-white"
+              className="relative mt-6 inline-flex w-fit items-center gap-2 rounded-lg bg-[#C7A05C] px-5 py-2.5 text-sm font-bold text-[#192942] transition hover:bg-white"
             >
               Request Consultation
               <ArrowRight size={16} />

@@ -28,11 +28,11 @@ export default function Home() {
      <section className="section-y">
   <div className="container-x grid items-center gap-12 lg:grid-cols-2">
     <div>
-      <div className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-gold">
+      <div className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-[#C7A05C]">
         About Us
       </div>
 
-      <h2 className="text-3xl font-extrabold text-navy sm:text-4xl">
+      <h2 className="text-3xl font-extrabold text-[#192942] sm:text-4xl">
         Building Trust Through Quality & Professional Excellence
       </h2>
 
