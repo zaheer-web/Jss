@@ -4,6 +4,12 @@ import tailwindcss from "@tailwindcss/vite";
 import path from "node:path";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  preview: {
+    allowedHosts: [
+      'jiyalalsuraksha.com',
+      'www.jiyalalsuraksha.com'
+    ]
+  },
   resolve: {
     alias: {
       "@": path.resolve(process.cwd(), "src"),
