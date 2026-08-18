@@ -1,0 +1,40 @@
+name: Deploy Jiyalal Frontend
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: SSH Deploy Frontend
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          password: ${{ secrets.PASSWORD }}
+
+          script: |
+
+            cd /var/www/jiyalal/frontend
+
+            # Latest code
+            git fetch origin
+            git reset --hard origin/main
+
+            # Create .env
+            echo "VITE_API_URL=${{ secrets.VITE_API_URL }}" > .env
+            echo "VITE_PORT=3053" >> .env
+
+            # Install & Build
+            rm -rf node_modules package-lock.json
+            npm install
+            npm run build
+
+            # PM2 start frontend
+            pm2 delete jiyalal-frontend || true
+            pm2 start npm --name "jiyalal-frontend" -- run preview -- --host 0.0.0.0 --port 3053
+
+            pm2 save
