@@ -19,6 +19,7 @@ import img2 from '../img/About/o3.png'
 import img3 from '../img/About/o4.png'
 import img4 from '../img/About/o5.png'
 import TeamGallery from "../components/sections/TeamGallery.jsx";
+import MOC from "../components/sections/MOC.jsx";
 export default function Home() {
   useEffect(() => { document.title = "JSS — Protect. Care. Supply."; }, []);
   return (
@@ -91,6 +92,7 @@ export default function Home() {
   </div>
 </section>
 <TeamGallery/>
+<MOC/>
       <ServicesPreview />
       <WhyChooseUs />
       <IndustriesStrip />
