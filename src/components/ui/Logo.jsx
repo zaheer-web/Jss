@@ -1,4 +1,4 @@
-import logo from "../../assets/logo1 copy.png";
+import logo from "../../assets/logo1 copy1.png";
 
 export default function Logo({ className = "", showText = false }) {
   return (
